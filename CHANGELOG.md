@@ -12,3 +12,6 @@ VideoKit is a Dart package for manipulating video files using FFmpeg and FFprobe
 ## 0.0.4
 
 Update readme.md
+## 0.0.5
+
+Change package ffmpeg_kit_flutter_new => ffmpeg_kit_flutter_new_video

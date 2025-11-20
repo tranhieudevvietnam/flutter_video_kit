@@ -4,9 +4,9 @@ library video_kit;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
-import 'package:ffmpeg_kit_flutter_new/ffprobe_kit.dart';
-import 'package:ffmpeg_kit_flutter_new/return_code.dart';
+import 'package:ffmpeg_kit_flutter_new_video/ffmpeg_kit.dart';
+import 'package:ffmpeg_kit_flutter_new_video/ffprobe_kit.dart';
+import 'package:ffmpeg_kit_flutter_new_video/return_code.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
@@ -97,10 +97,12 @@ class VideoKit {
         return null;
       }
 
-      final thumbnailInfo = await getImageInfo(outputPath);
+      // final thumbnailInfo = await getImageInfo(outputPath);
 
+      // return FFmpegVideoResult(
+      //     outputPath, thumbSession, videoInfo, thumbnailInfo);
       return FFmpegVideoResult(
-          outputPath, thumbSession, videoInfo, thumbnailInfo);
+          outputPath, thumbSession, videoInfo, null);
     } catch (e) {
       return null;
     }
