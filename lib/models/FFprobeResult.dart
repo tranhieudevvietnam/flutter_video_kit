@@ -1,6 +1,6 @@
+part of '../video_kit_import.dart';
 
 
-import 'package:ffmpeg_kit_flutter_new_video/ffmpeg_session.dart';
 
 class FFprobeResult {
   final double duration;

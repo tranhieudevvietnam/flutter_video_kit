@@ -1,19 +1,4 @@
-library video_kit;
-
-// ignore: depend_on_referenced_packages
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:ffmpeg_kit_flutter_new_video/ffmpeg_kit.dart';
-import 'package:ffmpeg_kit_flutter_new_video/ffprobe_kit.dart';
-import 'package:ffmpeg_kit_flutter_new_video/return_code.dart';
-import 'package:flutter/foundation.dart';
-import 'package:path/path.dart' as p;
-
-// ignore: depend_on_referenced_packages
-import 'package:flutter_video_kit/models/FFmpegResult.dart';
-import 'package:flutter_video_kit/models/FFprobeImageInfo.dart';
-import 'package:flutter_video_kit/models/FFprobeVideoInfo.dart';
+part of 'video_kit_import.dart';
 
 class VideoKit {
   // static Future<FFmpegVideoResult> muteVideo(String inputPath) async {
@@ -26,6 +11,40 @@ class VideoKit {
   //   return FFmpegVideoResult(outputPath, session);
   // }
 
+  /// Convert video to H.264 + AAC and overwrite the original file
+  static Future<bool> _convertVideoOverwrite(String filePath) async {
+    try {
+      final inputFile = File(filePath);
+      if (!await inputFile.exists()) {
+        print("Input file does not exist!");
+        return false;
+      }
+
+      final inputPathUri = Uri.file(inputFile.path).toString();
+
+      final cmd = '-y -i "$inputPathUri" -c:v libx264 -preset veryfast -crf 0 -c:a aac -b:a 256k "$inputPathUri"';
+
+      final session = await FFmpegKit.execute(cmd);
+
+      final returnCode = await session.getReturnCode();
+      final logs = await session.getAllLogs();
+      for (var log in logs) {
+        print(log.getMessage());
+      }
+
+      if (ReturnCode.isSuccess(returnCode)) {
+        print("Video converted successfully and overwritten original file!");
+        return true;
+      } else {
+        print("Video conversion failed with return code: $returnCode");
+        return false;
+      }
+    } catch (e) {
+      print("Error converting video: $e");
+      return false;
+    }
+  }
+
   static Future<FFmpegVideoResult?> getVideoThumbnail(
       String inputPath, String outputPath) async {
     try {
@@ -37,6 +56,7 @@ class VideoKit {
         await File(outputPath).delete();
       }
       // === Video info ===
+      await _convertVideoOverwrite(inputPath);
       var videoInfo = await getVideoInfo(inputPath);
       debugPrint('==========Video input info==========');
       debugPrint('Duration: ${videoInfo.duration}');
