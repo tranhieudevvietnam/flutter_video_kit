@@ -1,19 +1,4 @@
-library video_kit;
-
-// ignore: depend_on_referenced_packages
-import 'dart:convert';
-import 'dart:io';
-
-import 'package:ffmpeg_kit_flutter_new_video/ffmpeg_kit.dart';
-import 'package:ffmpeg_kit_flutter_new_video/ffprobe_kit.dart';
-import 'package:ffmpeg_kit_flutter_new_video/return_code.dart';
-import 'package:flutter/foundation.dart';
-import 'package:path/path.dart' as p;
-
-// ignore: depend_on_referenced_packages
-import 'package:flutter_video_kit/models/FFmpegResult.dart';
-import 'package:flutter_video_kit/models/FFprobeImageInfo.dart';
-import 'package:flutter_video_kit/models/FFprobeVideoInfo.dart';
+part of 'video_kit_import.dart';
 
 class VideoKit {
   // static Future<FFmpegVideoResult> muteVideo(String inputPath) async {
@@ -25,6 +10,8 @@ class VideoKit {
   //       await FFmpegKit.execute('-i $inputPath -an -c:v copy $outputPath');
   //   return FFmpegVideoResult(outputPath, session);
   // }
+
+  
 
   static Future<FFmpegVideoResult?> getVideoThumbnail(
       String inputPath, String outputPath) async {

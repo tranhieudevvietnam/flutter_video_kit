@@ -1,5 +1,4 @@
-
-import 'package:ffmpeg_kit_flutter_new_video/media_information_session.dart';
+part of '../video_kit_import.dart';
 
 class FFprobeVideoInfo {
   final int width;
