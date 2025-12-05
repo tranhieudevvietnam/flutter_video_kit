@@ -45,5 +45,16 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>Ứng dụng cần truy cập thư viện để bạn có thể chọn và tải lên video.</string>
+
+    <key>NSCameraUsageDescription</key>
+    <string>Ứng dụng cần truy cập camera để quay video tải lên.</string>
+
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Ứng dụng cần truy cập micro để ghi âm thanh cho video.</string>
+
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>Ứng dụng cần quyền lưu video đã chuyển đổi vào máy.</string>
 </dict>
 </plist>

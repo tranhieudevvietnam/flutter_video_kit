@@ -32,6 +32,31 @@ public class FlutterVideoKitIosPlugin: NSObject, FlutterPlugin {
                     result(false)
                 }
             }
+        case "convertVideo":
+            // Validate arguments
+            guard let args = call.arguments as? [String: Any],
+                  let inputPath = args["srcFile"] as? String else {
+                result(FlutterError(code: "INVALID_ARGS", message: "Missing inputPath argument", details: nil))
+                return
+            }
+            
+            // Execute conversion logic
+            VideoHelper.convertVideo(inputPath: inputPath) { outputPath, error in
+                if let output = outputPath {
+                    result(output) // Return the path of the converted file
+                } else {
+                    result(FlutterError(code: "CONVERT_FAILED", message: error, details: nil))
+                }
+            }
+        case "checkHDR":
+            guard let args = call.arguments as? [String: Any],
+                  let inputPath = args["srcFile"] as? String else {
+                result(FlutterError(code: "INVALID_ARGS", message: "Missing inputPath argument", details: nil))
+                return
+            }
+            
+            let isHdr = VideoHelper.isHDR(filePath: inputPath)
+            result(isHdr)
         default:
             result(FlutterMethodNotImplemented)
         }

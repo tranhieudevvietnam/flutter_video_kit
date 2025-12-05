@@ -20,7 +20,6 @@ A new Flutter plugin project.
   s.static_framework = true
   s.requires_arc = true
 
-  s.default_subspec = 'video'
 
   # Flutter.framework does not contain a i386 slice.
   # s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
@@ -36,8 +35,30 @@ A new Flutter plugin project.
   s.static_framework = true
 
 
+  # s.default_subspec = 'video'
 
-  s.subspec 'video' do |ss|
+  # s.subspec 'video' do |ss|
+  #   s.prepare_command = <<-CMD
+  #     if [ ! -d "./Frameworks" ]; then
+  #       chmod +x ../scripts/setup_ios.sh
+  #       ../scripts/setup_ios.sh
+  #       fi
+  #   CMD
+  # end
+
+  # s.vendored_frameworks = 'Frameworks/ffmpegkit.framework',
+  #                         'Frameworks/libavcodec.framework',
+  #                         'Frameworks/libavdevice.framework',
+  #                         'Frameworks/libavfilter.framework',
+  #                         'Frameworks/libavformat.framework',
+  #                         'Frameworks/libavutil.framework',
+  #                         'Frameworks/libswresample.framework',
+  #                         'Frameworks/libswscale.framework'
+
+
+  s.default_subspec = 'full-gpl'
+
+  s.subspec 'full-gpl' do |ss|
     s.prepare_command = <<-CMD
       if [ ! -d "./Frameworks" ]; then
         chmod +x ../scripts/setup_ios.sh
@@ -54,6 +75,27 @@ A new Flutter plugin project.
                           'Frameworks/libavutil.framework',
                           'Frameworks/libswresample.framework',
                           'Frameworks/libswscale.framework'
+
+
+  # s.default_subspec = 'min-gpl'
+
+  # s.subspec 'min-gpl' do |ss|
+  #   s.prepare_command = <<-CMD
+  #     if [ ! -d "./Frameworks" ]; then
+  #       chmod +x ../scripts/setup_ios.sh
+  #       ../scripts/setup_ios.sh
+  #       fi
+  #   CMD
+  # end
+
+  # s.vendored_frameworks = 'Frameworks/ffmpegkit.framework',
+  #                         'Frameworks/libavcodec.framework',
+  #                         'Frameworks/libavdevice.framework',
+  #                         'Frameworks/libavfilter.framework',
+  #                         'Frameworks/libavformat.framework',
+  #                         'Frameworks/libavutil.framework',
+  #                         'Frameworks/libswresample.framework',
+  #                         'Frameworks/libswscale.framework'
 
   s.libraries = 'z', 'bz2', 'iconv', 'c++'
   s.frameworks = 'AudioToolbox', 'VideoToolbox', 'CoreMedia', 'AVFoundation'

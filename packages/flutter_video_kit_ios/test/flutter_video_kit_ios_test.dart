@@ -15,6 +15,18 @@ class MockFlutterVideoKitIosPlatform
   Future<bool> getThumbnail({required String input, required String output, required int width, required int height}) {
     throw UnimplementedError();
   }
+  
+  @override
+  Future<bool?> checkHDR({required String input}) {
+    // TODO: implement checkHDR
+    throw UnimplementedError();
+  }
+  
+  @override
+  Future<String?> convertVideoHDR({required String input}) {
+    // TODO: implement convertVideoHDR
+    throw UnimplementedError();
+  }
 }
 
 void main() {

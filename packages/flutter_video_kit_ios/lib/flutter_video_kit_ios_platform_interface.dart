@@ -26,7 +26,13 @@ abstract class FlutterVideoKitIosPlatform extends PlatformInterface {
   Future<String?> getPlatformVersion() {
     throw UnimplementedError('platformVersion() has not been implemented.');
   }
-  Future<bool> getThumbnail({required String input, required String output, required int width, required int height}) {
-    throw UnimplementedError('platformVersion() has not been implemented.');
+  Future getThumbnail({required String input, required String output, required int width, required int height}) {
+    throw UnimplementedError('getThumbnail() has not been implemented.');
+  }
+  Future<bool?> checkHDR({required String input}) {
+    throw UnimplementedError('checkHDR() has not been implemented.');
+  }
+  Future<String?> convertVideoHDR({required String input}) {
+    throw UnimplementedError('convertVideoHDR() has not been implemented.');
   }
 }

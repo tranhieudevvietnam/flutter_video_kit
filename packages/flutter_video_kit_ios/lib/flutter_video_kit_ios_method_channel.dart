@@ -35,4 +35,36 @@ class MethodChannelFlutterVideoKitIos extends FlutterVideoKitIosPlatform {
       rethrow;
     }
   }
+
+  @override
+  Future<bool?> checkHDR({required String input}) async{
+    try {
+      if (Platform.isIOS) {
+        final result = await methodChannel.invokeMethod('checkHDR', {
+          'srcFile': input,
+        });
+        return result ;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<String?> convertVideoHDR({required String input}) async{
+   try {
+      if (Platform.isIOS) {
+        final result = await methodChannel.invokeMethod('convertVideo', {
+          'srcFile': input,
+        });
+        return result??input;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
